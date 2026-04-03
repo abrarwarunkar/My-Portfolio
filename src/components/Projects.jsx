@@ -1,164 +1,270 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FaGithub, FaExternalLinkAlt, FaChevronDown, FaChevronUp } from 'react-icons/fa';
 
-const Projects = () => {
-  const projects = [
-    {
-      title: 'Real-Time Chat Application',
-      description: 'Enterprise-grade real-time messaging system supporting 1:1 and group chats with 100+ active users',
-      techStack: ['Java Spring Boot', 'PostgreSQL', 'Redis', 'WebSocket', 'React.js', 'Docker', 'Kubernetes', 'Apache Kafka'],
-      features: [
-        'Built enterprise-grade real-time messaging system supporting 1:1 and group chats with 100+ active users, implementing WebSocket communication, message delivery receipts, typing indicators, and complete message history persistence',
-        'Designed scalable RESTful APIs using Spring Boot with JWT authentication, PostgreSQL for data persistence, Redis for caching user sessions and presence tracking, and MinIO for secure media file storage',
-        'Implemented Redis Pub/Sub pattern for horizontal scaling across multiple server instances, ensuring consistent real-time message delivery and presence updates in distributed environment',
-        'Containerized microservices with Docker and deployed on AWS with load balancing, achieving sub-200ms message delivery latency during testing with 50+ concurrent connections across multiple instances'
-      ],
-      github: 'https://github.com/abrarwarunkar/Real-Time-Chat-Application',
-      live: 'https://github.com/abrarwarunkar/Real-Time-Chat-Application'
-    },
-    {
-      title: 'SecureBank - Banking Transaction System',
-      description: 'Production-grade full-stack banking application with ACID-compliant transactions and comprehensive security',
-      techStack: ['Java Spring Boot', 'PostgreSQL', 'React.js', 'Spring Security', 'Docker', 'JUnit'],
-      features: [
-        'Architected production-grade full-stack banking application with ACID-compliant transactions, implementing pessimistic locking for concurrent operations and ensuring zero data corruption during simultaneous account access',
-        'Built comprehensive security layer with JWT authentication, role-based access control (User/Admin), BCrypt password encryption, and complete audit logging for compliance and transaction tracking',
-        'Developed business logic for daily transaction limits, minimum balance validation, transaction fee calculations, and fraud detection algorithms, processing real-time deposits, withdrawals, and inter-account transfers',
-        'Created React-based admin dashboard with real-time monitoring, user management, transaction analytics, and complete audit trail visualization, containerized with Docker for deployment scalability'
-      ],
-      github: 'https://github.com/abrarwarunkar/SecureBank---Complete-Banking-Transaction-System',
-      live: 'https://github.com/abrarwarunkar/SecureBank---Complete-Banking-Transaction-System'
-    },
-    {
-      title: 'WhatsApp Order Management API',
-      description: 'Event-driven enterprise API handling 1000+ concurrent WhatsApp orders with sub-200ms response time',
-      techStack: ['NestJS', 'TypeScript', 'PostgreSQL', 'Redis', 'BullMQ', 'Elasticsearch', 'JWT', 'Docker'],
-      features: [
-        'Architected event-driven enterprise API handling 1000+ concurrent WhatsApp orders with sub-200ms response time, implementing async order processing with BullMQ for high-throughput e-commerce operations',
-        'Developed product discovery system with Elasticsearch fuzzy search, category filtering, and price range queries, improving search relevance by 40% and reducing query latency by 50%',
-        'Implemented secure authentication with JWT tokens, bcrypt password hashing, role-based access control, and comprehensive input validation with DTO-based request sanitization',
-        'Built scalable microservices with Redis caching (5-min TTL), real-time inventory management, analytics dashboard, and CI/CD deployment pipelines with GitHub Actions for AWS ECS'
-      ],
-      github: 'https://github.com/abrarwarunkar/WhatsApp-Order-Management-API',
-      live: 'https://github.com/abrarwarunkar/WhatsApp-Order-Management-API'
-    },
-    {
-      title: 'RAG-Chatbot',
-      description: 'AI-Powered Document Retrieval Chatbot with advanced semantic search',
-      techStack: ['Python', 'FastAPI', 'React.js', 'Node.js', 'FAISS', 'PostgreSQL', 'Supabase', 'Docker', 'JavaScript', 'Groq SDK'],
-      features: [
-        'Retrieval-Augmented Generation with FAISS vector search',
-        'Document processing and semantic indexing',
-        'Real-time AI responses using Groq SDK',
-        'Scalable backend with FastAPI and Supabase',
-        'Interactive React frontend with TypeScript'
-      ],
-      github: 'https://github.com/abrarwarunkar/RAG-Chatbot-',
-      live: 'https://rag-chatbot-client-seven.vercel.app/'
-    },
-    {
-      title: 'Finquora',
-      description: 'AI-Based Financial Assistant & Stock Prediction Platform',
-      techStack: ['Python', 'Streamlit', 'yFinance API', 'Machine Learning (scikit-learn)', 'Plotly', 'Google Gemini'],
-      features: [
-        'AI-powered stock price prediction using ML models',
-        'Interactive financial data visualization with Plotly',
-        'Real-time market data integration via yFinance API',
-        'Intelligent financial assistant powered by Google Gemini',
-        'Streamlit-based responsive web interface'
-      ],
-      github: 'https://github.com/abrarwarunkar/Finquora.ai',
-      live: 'https://finquora-ai.streamlit.app/'
-    }
-  ];
+const projects = [
+  {
+    id: 1,
+    title: 'Real-Time Chat Application',
+    description: 'Enterprise-grade real-time messaging system supporting 1:1 and group chats with 100+ active users. Sub-200ms latency with distributed WebSocket architecture.',
+    techStack: ['Spring Boot', 'React', 'WebSocket', 'Redis', 'PostgreSQL', 'Docker', 'Kafka'],
+    features: [
+      'WebSocket communication with message delivery receipts & typing indicators',
+      'Redis Pub/Sub for horizontal scaling across multiple server instances',
+      'JWT authentication, PostgreSQL persistence, MinIO for media storage',
+      'Containerized with Docker on AWS with load balancing',
+    ],
+    github: 'https://github.com/abrarwarunkar/Real-Time-Chat-Application',
+    live: 'https://github.com/abrarwarunkar/Real-Time-Chat-Application',
+    accent: 'var(--cv-cyan)',
+    tag: 'Full Stack',
+  },
+  {
+    id: 2,
+    title: 'SecureBank — Banking System',
+    description: 'Production-grade full-stack banking application with ACID-compliant transactions, pessimistic locking, and zero data corruption for concurrent operations.',
+    techStack: ['Spring Boot', 'PostgreSQL', 'React', 'Spring Security', 'Docker', 'JUnit'],
+    features: [
+      'ACID-compliant transactions with pessimistic locking for concurrency',
+      'JWT auth, RBAC (User/Admin), BCrypt encryption, complete audit logging',
+      'Daily limits, minimum balance validation, fraud detection algorithms',
+      'React admin dashboard with real-time analytics and audit trail',
+    ],
+    github: 'https://github.com/abrarwarunkar/SecureBank---Complete-Banking-Transaction-System',
+    live: 'https://github.com/abrarwarunkar/SecureBank---Complete-Banking-Transaction-System',
+    accent: 'var(--cv-purple)',
+    tag: 'Backend',
+  },
+  {
+    id: 3,
+    title: 'WhatsApp Order Management API',
+    description: 'Event-driven enterprise API handling 1000+ concurrent WhatsApp orders with sub-200ms response time using async processing and Elasticsearch.',
+    techStack: ['NestJS', 'TypeScript', 'PostgreSQL', 'Redis', 'BullMQ', 'Elasticsearch', 'Docker'],
+    features: [
+      'Async order processing with BullMQ for high-throughput e-commerce ops',
+      'Elasticsearch fuzzy search improving relevance by 40%, latency by 50%',
+      'Redis caching (5-min TTL), real-time inventory management',
+      'CI/CD with GitHub Actions for AWS ECS deployments',
+    ],
+    github: 'https://github.com/abrarwarunkar/WhatsApp-Order-Management-API',
+    live: 'https://github.com/abrarwarunkar/WhatsApp-Order-Management-API',
+    accent: 'var(--cv-cyan)',
+    tag: 'API',
+  },
+  {
+    id: 4,
+    title: 'RAG-Chatbot',
+    description: 'AI-Powered Document Retrieval Chatbot with advanced semantic search using FAISS vector indexing and real-time Groq SDK responses.',
+    techStack: ['Python', 'FastAPI', 'React', 'FAISS', 'Supabase', 'Groq SDK', 'Docker'],
+    features: [
+      'Retrieval-Augmented Generation with FAISS vector search',
+      'Document processing and semantic indexing pipeline',
+      'Real-time AI responses using Groq SDK',
+      'Scalable FastAPI backend with Supabase storage',
+    ],
+    github: 'https://github.com/abrarwarunkar/RAG-Chatbot-',
+    live: 'https://rag-chatbot-client-seven.vercel.app/',
+    accent: 'var(--cv-purple)',
+    tag: 'AI/ML',
+  },
+  {
+    id: 5,
+    title: 'Finquora — AI Finance Platform',
+    description: 'AI-Based Financial Assistant & Stock Prediction Platform with ML-powered forecasting, real-time market data, and intelligent advisory powered by Google Gemini.',
+    techStack: ['Python', 'Streamlit', 'yFinance', 'Scikit-learn', 'Plotly', 'Google Gemini'],
+    features: [
+      'AI-powered stock price prediction using ML models',
+      'Interactive financial data visualization with Plotly',
+      'Real-time market data integration via yFinance API',
+      'Intelligent financial assistant powered by Google Gemini',
+    ],
+    github: 'https://github.com/abrarwarunkar/Finquora.ai',
+    live: 'https://finquora-ai.streamlit.app/',
+    accent: 'var(--cv-cyan)',
+    tag: 'AI/ML',
+  },
+  {
+    id: 6,
+    title: 'SecureBank – Digital Banking System',
+    description: 'Production-grade banking backend with ACID-compliant transactions, concurrent access handling, and full security compliance for Tier 1 banking client requirements.',
+    techStack: ['Java', 'Spring Boot', 'PostgreSQL', 'JUnit', 'Docker', 'JWT', 'RBAC', 'BCrypt'],
+    features: [
+      'Architected ACID-compliant transactions with concurrent access handling and scalable design patterns',
+      'JWT authentication, Role-Based Access Control (RBAC), BCrypt encryption and full audit compliance',
+      'JUnit test suites achieving 90% business logic coverage via TDD — concurrent transfers, balance validation, pessimistic locking',
+      'CI/CD pipelines with Docker containerization and DevSecOps automated vulnerability scanning',
+    ],
+    github: 'https://github.com/abrarwarunkar/SecureBank---Complete-Banking-Transaction-System',
+    live: 'https://github.com/abrarwarunkar/SecureBank---Complete-Banking-Transaction-System',
+    accent: 'var(--cv-purple)',
+    tag: 'Backend',
+  },
+  {
+    id: 7,
+    title: 'Real-Time Sales & Customer Analytics Platform',
+    description: 'End-to-end analytics solution processing 10,000+ events/hour using Spring Boot microservices, PySpark ETL on Azure Databricks, and a star schema data warehouse for BI reporting.',
+    techStack: ['Java', 'Spring Boot', 'PySpark', 'Apache Kafka', 'Azure Databricks', 'SQL', 'Docker'],
+    features: [
+      'Processes 10,000+ events/hour with Spring Boot microservices across the full product lifecycle (Agile/Scrum)',
+      'PySpark ETL pipelines on Azure Databricks with TDD — 100% data integrity and 85% test coverage',
+      'Star schema data warehouse for BI reporting on revenue trends, customer retention and product analytics',
+      'Automated CI/CD workflows and integration testing reducing production deployment cycles by 40%',
+    ],
+    github: 'https://github.com/abrarwarunkar/Real-Time-Sales-Customer-Analytics-Platform',
+    live: 'https://github.com/abrarwarunkar/Real-Time-Sales-Customer-Analytics-Platform',
+    accent: 'var(--cv-cyan)',
+    tag: 'Data Eng',
+  },
+];
+
+const ProjectCard = ({ project, index }) => {
+  const [expanded, setExpanded] = useState(false);
 
   return (
-    <section id="projects" className="section-padding bg-dark-card/50">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl font-bold mb-4">
-            Featured <span className="text-neon-blue">Projects</span>
-          </h2>
-          <p className="text-gray-400 text-lg">Some of my recent work</p>
-        </motion.div>
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className="cv-card p-6 flex flex-col h-full relative overflow-hidden group"
+    >
+      {/* Accent top border glow */}
+      <div
+        className="absolute top-0 left-0 right-0 h-px transition-opacity duration-300 opacity-0 group-hover:opacity-100"
+        style={{ background: `linear-gradient(90deg, transparent, ${project.accent}, transparent)` }}
+      />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.02 }}
-              className="bg-dark-bg border border-dark-border rounded-lg p-6 hover:border-neon-blue/50 transition-all duration-300"
-            >
-              <h3 className="text-xl font-semibold mb-3 text-neon-blue">
-                {project.title}
-              </h3>
-              
-              <p className="text-gray-300 mb-4 leading-relaxed">
-                {project.description}
-              </p>
-
-              <div className="mb-4">
-                <h4 className="text-sm font-semibold text-neon-green mb-2">Tech Stack:</h4>
-                <div className="flex flex-wrap gap-2">
-                  {project.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="bg-dark-card px-2 py-1 rounded text-xs text-gray-300 border border-dark-border"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mb-6">
-                <h4 className="text-sm font-semibold text-neon-green mb-2">Key Features:</h4>
-                <ul className="text-sm text-gray-300 space-y-1">
-                  {project.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start">
-                      <span className="text-neon-blue mr-2">•</span>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex gap-4">
-                <motion.a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-2 bg-dark-card border border-dark-border px-4 py-2 rounded-lg hover:border-neon-blue transition-colors text-sm"
-                >
-                  <FaGithub /> GitHub
-                </motion.a>
-                
-                <motion.a
-                  href={project.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  className="flex items-center gap-2 bg-neon-blue text-black px-4 py-2 rounded-lg hover:bg-opacity-90 transition-colors text-sm font-semibold"
-                >
-                  <FaExternalLinkAlt /> Live Demo
-                </motion.a>
-              </div>
-            </motion.div>
-          ))}
+      {/* Card header */}
+      <div className="flex items-start justify-between mb-3">
+        <div>
+          <span
+            className="text-xs font-mono px-2 py-0.5 rounded border mb-2 inline-block"
+            style={{ color: project.accent, borderColor: `${project.accent}40`, background: `${project.accent}10` }}
+          >
+            {project.tag}
+          </span>
+          <h3 className="text-cv-text font-semibold text-lg leading-tight">{project.title}</h3>
+        </div>
+        <div className="flex gap-2 ml-4 shrink-0">
+          <motion.a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.15, color: project.accent }}
+            className="text-cv-muted hover:text-cv-cyan transition-colors p-1.5"
+            aria-label="GitHub"
+          >
+            <FaGithub size={16} />
+          </motion.a>
+          <motion.a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.15 }}
+            className="text-cv-muted hover:text-cv-purple transition-colors p-1.5"
+            aria-label="Live Demo"
+          >
+            <FaExternalLinkAlt size={14} />
+          </motion.a>
         </div>
       </div>
+
+      <p className="text-cv-muted text-sm leading-relaxed mb-4 flex-grow">{project.description}</p>
+
+      {/* Tech badges */}
+      <div className="flex flex-wrap gap-1.5 mb-4">
+        {project.techStack.map((tech) => (
+          <span
+            key={tech}
+            className="text-xs px-2 py-0.5 rounded font-mono"
+            style={{ background: 'var(--cv-card-highest)', color: 'var(--cv-muted)' }}
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      {/* Expand features */}
+      <button
+        onClick={() => setExpanded(!expanded)}
+        className="flex items-center gap-1 text-xs font-mono mt-auto text-cv-muted hover:text-cv-cyan transition-colors"
+      >
+        {expanded ? <FaChevronUp size={10} /> : <FaChevronDown size={10} />}
+        {expanded ? 'Hide details' : 'View key features'}
+      </button>
+
+      <AnimatePresence>
+        {expanded && (
+          <motion.ul
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="mt-3 space-y-1.5 overflow-hidden"
+          >
+            {project.features.map((feat, i) => (
+              <li key={i} className="flex items-start gap-2 text-xs text-cv-muted">
+                <span style={{ color: project.accent }} className="mt-0.5 shrink-0">▸</span>
+                {feat}
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
+
+const Projects = () => {
+  return (
+    <section id="projects" className="relative section-padding overflow-hidden" style={{ background: 'var(--cv-surface)' }}>
+      <div className="orb orb-purple absolute w-96 h-96 right-[-120px] top-20" />
+      <div className="glow-divider absolute top-0 left-0 right-0" />
+
+      <div className="relative z-10 max-w-7xl mx-auto">
+        {/* Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-16 text-center"
+        >
+          <div className="section-label mb-3">// featured projects</div>
+          <h2 className="section-title">
+            Things I've <span className="gradient-text">Built</span>
+          </h2>
+          <p className="text-cv-muted mt-4 max-w-lg mx-auto text-sm">
+            Production-grade systems spanning real-time communication, AI/ML, fintech, and cloud-native APIs.
+          </p>
+        </motion.div>
+
+        {/* Projects grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
+          ))}
+        </div>
+
+        {/* View all CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4 }}
+          className="text-center mt-12"
+        >
+          <motion.a
+            href="https://github.com/abrarwarunkar"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.05, y: -2 }}
+            whileTap={{ scale: 0.98 }}
+            className="btn-ghost inline-flex items-center gap-2 text-sm"
+          >
+            <FaGithub size={14} /> View All on GitHub
+          </motion.a>
+        </motion.div>
+      </div>
+      <div className="glow-divider absolute bottom-0 left-0 right-0" />
     </section>
   );
 };

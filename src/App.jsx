@@ -11,7 +11,7 @@ import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="bg-dark-bg min-h-screen">
+    <div style={{ background: '#0a0e1a' }} className="min-h-screen">
       <Navbar />
       <Hero />
       <About />
