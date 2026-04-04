@@ -26,10 +26,6 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
@@ -93,7 +89,7 @@ const Contact = () => {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <div className="section-label mb-3">// let's connect</div>
+          <div className="section-label mb-3">{'// let\'s connect'}</div>
           <h2 className="section-title">
             Get In <span className="gradient-text">Touch</span>
           </h2>

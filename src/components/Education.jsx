@@ -16,7 +16,7 @@ const Education = () => {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <div className="section-label mb-3">// education</div>
+          <div className="section-label mb-3">{'// education'}</div>
           <h2 className="section-title">
             Academic <span className="gradient-text">Journey</span>
           </h2>

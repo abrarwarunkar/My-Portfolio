@@ -35,7 +35,7 @@ const Certifications = () => {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <div className="section-label mb-3">// certifications</div>
+          <div className="section-label mb-3">{'// certifications'}</div>
           <h2 className="section-title">
             Professional <span className="gradient-text">Credentials</span>
           </h2>

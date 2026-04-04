@@ -71,7 +71,7 @@ const Skills = () => {
           transition={{ duration: 0.7 }}
           className="mb-16 text-center"
         >
-          <div className="section-label mb-3">// skills & expertise</div>
+          <div className="section-label mb-3">{'// skills & expertise'}</div>
           <h2 className="section-title">
             Tech I <span className="gradient-text">Work With</span>
           </h2>

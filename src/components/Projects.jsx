@@ -228,7 +228,7 @@ const Projects = () => {
           viewport={{ once: true }}
           className="mb-16 text-center"
         >
-          <div className="section-label mb-3">// featured projects</div>
+          <div className="section-label mb-3">{'// featured projects'}</div>
           <h2 className="section-title">
             Things I've <span className="gradient-text">Built</span>
           </h2>

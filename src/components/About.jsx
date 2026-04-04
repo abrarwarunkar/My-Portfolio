@@ -77,7 +77,7 @@ const About = () => {
               viewport={{ once: true }}
               custom={0}
             >
-              <div className="section-label mb-2">// about me</div>
+              <div className="section-label mb-2">{'// about me'}</div>
               <h2 className="section-title mb-6">
                 Passionate about{' '}
                 <span className="gradient-text">building things</span>{' '}

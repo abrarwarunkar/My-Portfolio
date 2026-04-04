@@ -138,7 +138,7 @@ const Hero = () => {
               transition={{ delay: 0.9 }}
               className="flex gap-4 items-center"
             >
-              <span className="text-cv-muted text-xs font-mono">// follow me</span>
+              <span className="text-cv-muted text-xs font-mono">{'// follow me'}</span>
               {[
                 { Icon: FaGithub, href: 'https://github.com/abrarwarunkar', label: 'GitHub' },
                 { Icon: FaLinkedin, href: 'https://www.linkedin.com/in/abrar-warunkar/', label: 'LinkedIn' },
